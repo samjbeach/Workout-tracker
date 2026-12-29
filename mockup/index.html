@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Workout tracker mock-up</title>
-<meta name="claude:search" content="Tappable phone mock-up of a strength training tracker and program planner. Start a session, spin wheels to set weight and reps, log sets with one big button, rest on a draining timer, rate reps in reserve in half steps, then edit a five-week block by dragging each lift's rep target and range. Each session is drawn as a coloured bumper plate. Also called: gym log prototype, lifting app, mesocycle planner.">
+<meta name="claude:search" content="Tappable phone mock-up of a strength training tracker and program planner. Start a session, spin three wheels for weight, reps and reps in reserve (RIR, half steps) with a live estimated one-rep max against last week, log sets with one big button, rest on a draining timer, then edit a five-week block by dragging each lift's rep target and range. Each session is drawn as a coloured bumper plate. Also called: gym log prototype, lifting app, mesocycle planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -153,17 +153,16 @@ svg{display:block}
 .why{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 6px 0 20px;font-size:15px;line-height:1.25}
 .why span{flex:1;text-wrap:pretty}
 .why .use{flex:none;height:40px;padding:0 14px;border-radius:14px;background:var(--c);color:var(--on);font-weight:700}
-.whl{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);height:calc(var(--ih)*3);position:relative}
-.whl::before,.whl::after{content:"";position:absolute;top:50%;width:11px;height:4px;margin-top:-2px;background:var(--c);z-index:1}
-.whl::before{left:0;border-radius:0 3px 3px 0}.whl::after{right:0;border-radius:3px 0 0 3px}
-.wc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.wc em{font-style:normal;font-size:16px;font-weight:600;padding:calc(var(--ih)*.26) 0 0 2px;opacity:.72;width:26px}
-.wc+.wc em{width:54px}
+.hds,.whl{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,.84fr) minmax(0,1fr);padding-right:8px}
+.hds{font-size:14px;font-weight:600;line-height:18px}.hds span{text-align:right;padding-right:16px;opacity:.72}
+.whl{height:calc(var(--ih)*3);position:relative}
+.wc{min-width:0}
 .w{height:calc(var(--ih)*3);padding-block:var(--ih);padding-right:15px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;cursor:ns-resize;outline-offset:-4px}
 .w::-webkit-scrollbar{display:none}
 .w div{height:var(--ih);scroll-snap-align:center;display:grid;justify-items:end;align-items:center;position:relative}
-.w b{height:100%;display:flex;align-items:center;font-size:calc(var(--ih)*.92);font-weight:800;font-stretch:104%;letter-spacing:-.03em;line-height:1;transform-origin:100% 50%;opacity:.3;transform:scale(.5);font-variant-numeric:tabular-nums}
+.w b{height:100%;display:flex;align-items:center;font-size:min(var(--ih)*.86,12.4cqw);white-space:nowrap;font-weight:800;font-stretch:104%;letter-spacing:-.03em;line-height:1;transform-origin:100% 50%;opacity:.3;transform:scale(.5);font-variant-numeric:tabular-nums}
 .w .on b{opacity:1;transform:none}
+.w .wd b{font-size:calc(var(--ih)*.5)}
 @supports(animation-timeline:view()){
   .w b,.w .on b{animation:whl linear both;animation-timeline:view(block)}
 }
@@ -171,6 +170,11 @@ svg{display:block}
 .w .rg::before{content:"";position:absolute;right:-9px;top:0;bottom:0;width:4px;background:color-mix(in oklab,var(--c) 45%,var(--ink))}
 .w .rg.a::before{top:22%;border-radius:4px 4px 0 0}.w .rg.z::before{bottom:22%;border-radius:0 0 4px 4px}
 .w .sug::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--c)}
+.mx{display:flex;align-items:center;gap:10px;height:56px;margin:0 20px;border-top:1.5px solid color-mix(in oklab,var(--bg) 16%,var(--ink));font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
+.mx .big{font-size:27px}.mx .big{white-space:nowrap}.mx .big small{font-size:14px;font-weight:600;font-stretch:100%;letter-spacing:0;opacity:.72;margin-left:5px}
+.mx .dl{padding:3px 9px;border-radius:9px;font-weight:800;font-size:15px;box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--bg) 30%,var(--ink))}
+.mx .dl.y{background:var(--c);color:var(--on);box-shadow:none}
+.mx .lw{white-space:nowrap;margin-left:auto;text-align:right;opacity:.72}
 .sets{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
 .sets button{flex:1 0 52px;height:58px;border-radius:18px;background:var(--sf);display:grid;place-items:center;align-content:center;font-size:14px;line-height:1.2;color:var(--mut);font-variant-numeric:tabular-nums;transition:background .25s,scale .35s var(--spring),box-shadow .2s}
 .sets b{font-size:17px;font-weight:800;color:var(--ink)}
@@ -179,19 +183,10 @@ svg{display:block}
 .sets .add{flex:0 0 46px;color:var(--ink)}
 .pop{animation:pop .5s var(--spring)}
 @keyframes pop{from{scale:.72}}
-.dock{padding:8px 12px 0}
-.ra{height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px;font-size:15px}
-.ra span{line-height:1.15}
-.ra>b{font-weight:700}
-.rr{flex:1;height:46px;display:grid;grid-template-columns:repeat(8,1fr);position:relative;border-radius:16px;background:var(--sf);touch-action:pan-y;cursor:pointer}
-.rr span{display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--mut);position:relative;transition:color .15s;pointer-events:none}
-.rr .on{color:var(--bg);font-weight:800}
-.rr .tg::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--c)}
-.rr i{position:absolute;inset:3px auto 3px 0;width:12.5%;padding:0 2px;transition:transform .32s var(--spring)}
-.rr i::before{content:"";display:block;height:100%;border-radius:13px;background:var(--ink)}
-.dock .go{height:76px;border-radius:26px;margin-top:6px}
+.dock{padding:12px 12px 0}
+.dock .go{height:76px;border-radius:26px}
 .two{display:flex;gap:8px}.two .go:first-child{flex:0 0 124px;font-size:17px}
-.rest{position:relative;height:76px;border-radius:26px;overflow:hidden;margin-top:6px;background:var(--sf)}
+.rest{position:relative;height:76px;border-radius:26px;overflow:hidden;background:var(--sf)}
 .rest .ly{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding-left:22px}
 .rest .fill{background:var(--c);color:var(--on)}
 .rest .big{font-size:34px;font-variant-numeric:tabular-nums;min-width:86px}
@@ -202,10 +197,17 @@ svg{display:block}
 @container (max-height:700px){
   .hd{height:48px}.segs button{height:22px}.pgr article{padding-block:4px 8px}.gfx{margin-block:6px 4px}
   .why{min-height:44px;font-size:14px}.sets{padding-top:8px}.sets button{height:50px;border-radius:16px}
-  .dock{padding-top:6px}.ra{height:44px}.rr{height:42px}.dock .go,.rest{height:64px;margin-top:4px;border-radius:22px}
+  .mx{height:46px}.mx .big{font-size:24px}.dock{padding-top:8px}.dock .go,.rest{height:64px;border-radius:22px}
   .rest .bt{top:7px;right:8px}.rest .bt button{height:50px}
   #work{--ih:clamp(42px,7cqh,48px);padding-bottom:calc(8px + var(--sb))}
 }
+
+.hs{padding:12px 0 14px;border-bottom:1.5px solid var(--sf2)}.hs:last-child{border:0}
+.hs p{display:flex;justify-content:space-between;padding-bottom:8px}
+.hs div{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px}
+.hs div span{background:var(--sf);border-radius:12px;padding:7px 2px;text-align:center;font-size:13px;line-height:1.35;color:var(--mut)}
+.hs div b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.row .tw{display:grid;line-height:1.3}.row .tw span{font-weight:400;font-size:15px}
 
 /* ---------- finish ---------- */
 #fin{background:var(--c);color:var(--on);display:flex;flex-direction:column;padding:calc(22px + var(--st)) 24px calc(18px + var(--sb));overflow-y:auto}
@@ -391,10 +393,13 @@ svg{display:block}
     <div class="pgr" id="pgr"></div>
     <div class="slab" id="slab">
       <div class="why" id="why"></div>
+      <div class="hds" aria-hidden="true"><span>kg</span><span>reps</span><span>RIR</span></div>
       <div class="whl">
-        <div class="wc"><div class="w" id="ww" role="slider" tabindex="0" aria-label="Weight in kilograms"></div><em>kg</em></div>
-        <div class="wc"><div class="w" id="wr" role="slider" tabindex="0" aria-label="Reps"></div><em>reps</em></div>
+        <div class="wc"><div class="w" id="ww" role="slider" tabindex="0" aria-label="Weight in kilograms"></div></div>
+        <div class="wc"><div class="w" id="wr" role="slider" tabindex="0" aria-label="Reps"></div></div>
+        <div class="wc"><div class="w" id="wq" role="slider" tabindex="0" aria-label="Reps in reserve"></div></div>
       </div>
+      <div class="mx" id="mx"></div>
     </div>
     <div class="sets" id="sets"></div>
     <div class="dock" id="dock"></div>
@@ -416,8 +421,9 @@ const hap=p=>{try{navigator.vibrate?.(p)}catch{}};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const kg=n=>String(Math.round(n*100)/100);
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
-const e1=(w,r,q=0)=>w*(1+(r+q)/30);          // strength estimate counts reps in reserve
-const R=q=>q>=3?'3+':String(q);
+const e1=(w,r,q=0)=>w*(1+(r+q)/30);          // Epley, on reps done plus reps in reserve
+const R=q=>q<0?'miss':String(q),At=q=>q<0?'miss':'@'+q;
+const f1=n=>String(Math.round(n*10)/10);
 const near=e=>e.lo===e.hi?`${e.aim} reps`:`${e.aim} reps (${e.lo} to ${e.hi})`;
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const I={down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',plus:'M12 5v14M5 12h14',minus:'M5 12h14',check:'M5 12.5l4.5 4.5L19 7.5',up:'M12 19V5M6 11l6-6 6 6',hist:'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4.5l3 2',swap:'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',skip:'M5 5l9 7-9 7zM19 5v14',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',grip:'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',del:'M21 5H9l-6 7 6 7h12zM12 9.5l5 5M17 9.5l-5 5',list:'M4 6h16M4 12h16M4 18h10',flag:'M5 21V4h13l-3 4.5L18 13H5',
@@ -449,6 +455,7 @@ const LIB=Object.fromEntries([
 ['lext','Leg extension','stack',{Quads:1},5,100,13,10,18,90,40],
 ['lcurl','Lying leg curl','stack',{Hams:1},5,100,11,8,15,90,35],
 ['scalf','Seated calf raise','stack',{Calves:1},5,100,13,10,18,75,35],
+['hrow','Chest-supported high row','stack',{Back:1,Bis:.5},5,120,10,7,13,150,45],
 ['ibb','Incline barbell bench press','bar',{Chest:1,Delts:.5,Tris:.5},2.5,200,7,5,9,150,60],
 ['mcp','Machine chest press','stack',{Chest:1,Tris:.5},5,100,9,7,12,120,50],
 ['fly','Cable fly','stack',{Chest:1},2.5,50,13,10,18,75,15],
@@ -464,10 +471,11 @@ const MUS=['Chest','Back','Delts','Bis','Tris','Quads','Hams','Calves'];
 const FULL={Bis:'Biceps',Tris:'Triceps',Hams:'Hamstrings'};
 /* A slot is one lift on one day: its own rep target, range, effort mode and history.
    The same lift can fill two slots, such as low-rep bench on one day and high-rep on another. */
-const mk=(id,sets,w,r,o={})=>{const L=LIB[id],ramp=o.ramp??L.kit==='bar',rir=o.rir??1;return{id,sets,aim:L.aim,lo:L.lo,hi:L.hi,rest:L.rest,ramp,rir,last:w?{w,r,q:ramp?1.5:rir}:null,...o}};
+// w and r list last week's sets; one w means the same weight throughout. o.q lists their RIR when it varied.
+const mk=(id,sets,w,r,o={})=>{const L=LIB[id],ramp=o.ramp??L.kit==='bar',rir=o.rir??1,{q,...z}=o,d=ramp?1.5:rir;return{id,sets,aim:L.aim,lo:L.lo,hi:L.hi,rest:L.rest,ramp,rir,last:w?r.map((x,i)=>({w:[].concat(w)[i]??[].concat(w).at(-1),r:x,q:q?.[i]??d})):null,...z}};
 let P=[
  {name:'Lower A',c:'blue',ex:[mk('squat',4,117.5,[7,6,6,6]),mk('rdl',3,100,[9,9,8]),mk('press',3,140,[12,12,11]),mk('curl',3,50,[12,11,10]),mk('calf',4,110,[12,12,11,10])]},
- {name:'Upper A',c:'red',ex:[mk('bench',4,82.5,[8,8,7,7]),mk('row',4,70,[9,9,8,8]),mk('idb',3,28,[10,9,9]),mk('pull',3,60,[12,11,10]),mk('lat',3,10,[17,15,14]),mk('ext',3,25,[12,11,10],{rir:.5})]},
+ {name:'Upper A',c:'red',ex:[mk('bench',4,82.5,[8,8,7,7]),mk('hrow',4,[70,60,60,50],[8,9,8,10],{q:[1.5,1,1.5,2]}),mk('idb',3,28,[10,9,9]),mk('row',3,70,[9,9,8]),mk('lat',3,10,[17,15,14]),mk('ext',3,25,[12,11,10],{rir:.5})]},
  {name:'Lower B',c:'green',ex:[mk('dead',3,145,[5,5,4]),mk('split',3,20,[10,10,9]),mk('lext',3,55,[14,13,12]),mk('lcurl',3,40,[11,11,10]),mk('scalf',4,45,[15,14,14,13])]},
  {name:'Upper B',c:'yellow',ex:[mk('ohp',4,50,[7,6,6,5]),mk('crow',4,65,[11,11,10,10]),mk('bench',3,72.5,[11,10,10],{aim:11,lo:9,hi:13,rest:120}),mk('csr',3,30,[10,10,9]),mk('dlat',3,10,[16,15,14],{rir:.5}),mk('bic',3,12,[12,11,10])]}
 ];
@@ -482,35 +490,43 @@ const slots=id=>P.flatMap(s=>s.ex.filter(e=>e.id===id).map(e=>({s,e})));
 const rirAt=(e,wk=NOW)=>e.ramp?RAMP[wk%5]:e.rir;
 
 /* ---------- progression ----------
-   One rule for every lift: from estimated strength, pick the loadable weight whose predicted
-   reps, at the target RIR, land closest to the rep target. The range is a hard floor and a soft top.
-   Weight never drops inside a block unless the range would be missed.
-   Ramped lifts get harder because RIR falls. Fixed lifts get harder because the app asks for a rep more.
-   Only set 1 drives this; later sets follow the drop-off seen last time. */
+   The estimated one-rep max (weight, reps and RIR together) is the currency.
+   Every set is planned against the same set last week: ramped lifts must match its estimate,
+   which falling RIR pays for; fixed lifts must beat it. Among loadable weights that do, take the
+   one whose reps land closest to the target.
+   Weight holds from set to set, and from week to week, until reps would fall out of the range. */
+const est=z=>e1(z.w,z.r,Math.max(0,z.q));
 const toFail=(E,w)=>(E/w-1)*30;
 const grid=L=>{const g=[];for(let w=L.kit==='bar'?20:L.step;w<=L.max+1e-9;w+=L.step)g.push(w);return g};
-const choose=(E,q,e,min=0)=>{let b=null;for(const w of grid(LIB[e.id])){const f=toFail(E,w)-q;if(f<.5)break;for(const r of new Set([Math.floor(f),Math.ceil(f)])){const d=r-f;if(r<1||Math.abs(d)>.75)continue;const c=(d>0?d:-1.1*d)+.35*Math.abs(r-e.aim)+(r<e.lo||f<e.lo-.5?100+e.lo-r:r>e.hi?3+r-e.hi:0)+(w<min?50:0);if(!b||c<=b.c+1e-9)b={w,r,c}}}return b};
+const need=(E,w,q,how)=>{const f=toFail(E,w)-q;return how==='beat'?Math.floor(f+1e-6)+1:how==='match'?Math.ceil(f-.1):Math.round(f)};
+const choose=(E,q,e,how,min=0,max=1e9)=>{let b=null;for(const w of grid(LIB[e.id])){if(w>max)break;const r=need(E,w,q,how);if(r<1)break;
+  const c=Math.abs(r-(toFail(E,w)-q))+.6*Math.abs(r-e.aim)+(r<e.lo?100+e.lo-r:r>e.hi?3+r-e.hi:0)+(w<min?50:0);if(!b||c<=b.c+1e-9)b={w,r,c}}return b};
 const lastOf=e=>e.last||slots(e.id).find(x=>x.e.last)?.e.last||null;
-const capacity=(l,e)=>e1(l.w,l.r[0]+(e.ramp?0:1),l.q);
-// reps to log at this weight before the next one up lands inside the range the following week
-const jumpAt=(e,w)=>{const L=LIB[e.id],q=e.rir;return Math.ceil(toFail((w+L.step)*(1+(e.lo-.5+q)/30),w)-q-1-1e-6)};
+const how=e=>!e.last?'near':e.ramp?'match':'beat';
+// logged reps at w after which the next weight up lands inside the range
+const jumpAt=(e,w)=>{const L=LIB[e.id],q=e.rir;return Math.ceil(toFail((w+L.step)*(1+(e.lo-1+q)/30),w)-q-1e-6)};
 const keep=(e,wk,w)=>e.last&&!(e.ramp&&wk%5===0)?w:0;
+// a later set: same weight as the one before while that stays in range, otherwise back off
+const after=(E,q,e,h,w)=>{const r=need(E,w,q,h);if(r>=e.lo)return{w,r:Math.min(r,Math.max(e.hi,e.aim))};const t=choose(E,q,e,h,0,w);return t||{w,r:Math.max(1,r)}};
+const planSets=(e,q,ls,n,wk)=>{const h=how(e),o=[];for(let k=0;k<n;k++){const E=est(ls[k]||ls.at(-1)),t=k?after(E,q,e,h,o[k-1].w):choose(E,q,e,h,keep(e,wk,ls[0].w))||{w:ls[0].w,r:e.aim};o.push({w:t.w,r:t.r,q})}return o};
 const suggest=(e,wk=NOW)=>{const L=LIB[e.id],q=rirAt(e,wk),l=lastOf(e);
-  if(!l)return{q,why:'First time. Start light and find your weight.',up:false,sets:Array.from({length:e.sets},()=>({w:L.lw,r:e.aim}))};
-  const t=choose(capacity(l,e),q,e,keep(e,wk,l.w))||{w:L.lw,r:e.aim},d=t.w-l.w,drop=k=>(l.r[k]??l.r.at(-1))-l.r[0];
+  if(!l)return{q,why:'First time. Start light and find your weight.',up:false,sets:Array.from({length:e.sets},()=>({w:L.lw,r:e.aim,q}))};
+  const o=planSets(e,q,l,e.sets,wk),t=o[0],d=t.w-l[0].w;
   const why=!e.last?`First time here. Worked out from ${slots(e.id).find(x=>x.e.last).s.name}.`
-    :d>0?(e.ramp?`Up ${kg(d)} kg. You got ${l.r[0]} with ${kg(l.q)} in reserve last week.`:`Up ${kg(d)} kg, which puts you back near ${e.aim} reps.`)
-    :d<0?(wk%5===0?'New block, so it starts lighter.':`Down ${kg(-d)} kg to stay near ${e.aim} reps.`)
-    :e.ramp?(t.r>l.r[0]?'Same weight, a rep more, closer to failure.':'Same weight, taken closer to failure.')
-    :jumpAt(e,t.w)>e.hi?`Keep adding reps. ${kg(t.w+L.step)} kg is still too big a jump.`:'Same weight, one more rep than last week.';
-  return{q,why,up:d>0,sets:Array.from({length:e.sets},(_,k)=>({w:t.w,r:Math.max(1,t.r+drop(k))}))}};
-// the next n sessions if every target is met and nothing else changes
-const project=(e,n=5)=>{const l=lastOf(e);if(!l)return[];let E=capacity(l,e),pw=e.last?l.w:0;return Array.from({length:n},(_,k)=>{const wk=(NOW+k)%5,q=rirAt(e,wk),t=choose(E,q,e,e.ramp&&wk===0?0:pw);if(!t)return null;pw=t.w;if(!e.ramp)E=capacity({w:t.w,r:[t.r],q},e);return{wk,q,w:t.w,r:t.r}}).filter(Boolean)};
-// last four sessions of a slot, newest first
-const hist=e=>{const l=e.last;if(!l)return[];const E=e1(l.w,l.r[0],l.q);return[l,1,2,3].map((x,k)=>{if(!k)return l;
-  if(!e.ramp)return{w:l.w,q:l.q,r:l.r.map(r=>Math.max(1,r-k))};
-  const q=RAMP[(NOW-1-k+5)%5],t=choose(E*(1-.005*k),q,e);return{w:t.w,q,r:l.r.map((r,i)=>Math.max(1,t.r+r-l.r[0]-(q===0&&i?1:0)))}})};
-const best=h=>Math.max(...h.r.map(r=>e1(h.w,r,h.q)));
+    :d>0?(e.ramp?`Up ${kg(d)} kg. You got ${l[0].r} with ${kg(l[0].q)} in reserve last week.`:`Up ${kg(d)} kg, which puts you back near ${e.aim} reps.`)
+    :d<0?(wk%5===0?'New block, so it starts lighter.':`Down ${kg(-d)} kg to stay in range.`)
+    :e.ramp?(t.r>l[0].r?'Same weight, a rep more, closer to failure.':'Same weight, taken closer to failure.')
+    :jumpAt(e,t.w)>e.hi?`Keep adding reps. ${kg(t.w+L.step)} kg is still too big a jump.`:'Same weight, one step past last week.';
+  return{q,why,up:d>0,sets:o}};
+// first set of the next n sessions: ramped lifts at today's strength, fixed lifts if every target is met
+const project=(e,n=5)=>{const l=lastOf(e);if(!l)return[];let E=est(l[0]),pw=e.last?l[0].w:0,h=how(e);return Array.from({length:n},(_,k)=>{const wk=(NOW+k)%5,q=rirAt(e,wk),t=choose(E,q,e,h,e.ramp&&wk===0?0:pw);if(!t)return null;pw=t.w;if(!e.ramp){E=e1(t.w,t.r,q);h='beat'}return{wk,q,w:t.w,r:t.r}}).filter(Boolean)};
+// today against last week, from the set just done, re-aims the sets still to come
+const reaim=(e,q,ls,j,done,k,w=done.w)=>{const E0=ls?.[k]||ls?.at(-1),form=E0?est(done)/est(E0):1,z=ls?.[j]||ls?.at(-1),E=(z?est(z):est(done)*.97)*form;return{form,...after(E,q,e,'near',w)}};
+// last four sessions of a slot, newest first; each is a list of sets
+const hist=e=>{const l=e.last;if(!l)return[];const E=est(l[0]);return[0,1,2,3].map(k=>{if(!k)return l;
+  if(!e.ramp)return l.map(z=>({...z,r:Math.max(1,z.r-k)}));
+  const q=RAMP[(NOW-1-k+5)%5],t=choose(E*(1-.005*k),q,e,'near');return l.map((z,i)=>({w:t.w+z.w-l[0].w,q,r:Math.max(1,t.r+z.r-l[0].r-(q===0&&i?1:0))}))})};
+const best=h=>Math.max(...h.map(est));
 const series=(id,flat)=>{const hs=slots(id).map(x=>hist(x.e)).filter(h=>h.length);if(!hs.length)return[];
   const h=[3,2,1,0].map(k=>Math.max(...hs.map(x=>best(x[k])))),out=[];let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
   const rnd=()=>{seed=seed*1103515245+12345&0x7fffffff;return seed/0x7fffffff-.5};
@@ -582,8 +598,8 @@ const setTab=k=>{tab=k;TABS.forEach(([t],i)=>{$(t).hidden=t!==k;const b=$('tabs'
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t===tab){$(tab).scrollTo({top:0,behavior:'smooth'});return}hap(5);setTab(b.dataset.t);$(tab).animate(calm.matches?[]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})};
 
 /* ---------- wheels ---------- */
-const Wheel=(el,user,tap)=>{let vals=[],i=-1,ih=60,auto=true,sg;
-  const paint=()=>{el.querySelector('.on')?.classList.remove('on');el.children[i]?.classList.add('on');el.setAttribute('aria-valuenow',vals[i]);el.setAttribute('aria-valuetext',kg(vals[i]))};
+const Wheel=(el,user,tap,txt=kg)=>{let vals=[],i=-1,ih=60,auto=true,sg;
+  const paint=()=>{el.querySelector('.on')?.classList.remove('on');el.children[i]?.classList.add('on');el.setAttribute('aria-valuenow',vals[i]);el.setAttribute('aria-valuetext',txt(vals[i]))};
   const at=(k,smooth)=>el.scrollTo({top:k*ih,behavior:smooth&&!calm.matches?'smooth':'instant'});
   const meas=()=>{ih=el.firstElementChild?.getBoundingClientRect().height||ih};
   el.addEventListener('scroll',()=>{const k=clamp(Math.round(el.scrollTop/ih),0,vals.length-1);if(k!==i){i=k;paint();if(!auto){hap(4);user(vals[k])}}},{passive:true});
@@ -597,7 +613,7 @@ const Wheel=(el,user,tap)=>{let vals=[],i=-1,ih=60,auto=true,sg;
   el.addEventListener('click',e=>{if(e.pointerType!=='mouse'&&e.detail)hit(e)});
   el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();auto=false;at(clamp(i+d,0,vals.length-1),false)}if(e.key==='Enter')tap()});
   return{
-    load(v){vals=v;const old=el.scrollTop;auto=true;el.innerHTML=v.map(x=>`<div><b>${kg(x)}</b></div>`).join('');el.setAttribute('aria-valuemin',v[0]);el.setAttribute('aria-valuemax',v.at(-1));meas();el.scrollTop=old;i=-1},
+    load(v){vals=v;const old=el.scrollTop;auto=true;el.innerHTML=v.map(x=>`<div${/[a-z]/.test(txt(x))?' class="wd"':''}><b>${txt(x)}</b></div>`).join('');el.setAttribute('aria-valuemin',v[0]);el.setAttribute('aria-valuemax',v.at(-1));meas();el.scrollTop=old;i=-1},
     set(v,smooth=true){let k=vals.indexOf(v);if(k<0){this.load([...vals,v].sort((a,b)=>a-b));k=vals.indexOf(v)}auto=true;meas();const far=k*ih-el.scrollTop;if(Math.abs(far)>ih*9)el.scrollTop=k*ih-Math.sign(far)*ih*9;at(k,smooth);i=k;paint()},
     mark(v){el.querySelector('.sug')?.classList.remove('sug');sg=v;el.children[vals.indexOf(v)]?.classList.add('sug')},
     range(a,z){[...el.children].forEach((d,k)=>{const v=vals[k];d.classList.toggle('rg',v>=a&&v<=z);d.classList.toggle('a',v===a);d.classList.toggle('z',v===z)})},
@@ -609,16 +625,17 @@ const cur=()=>W.ex[W.cur];
 const act=()=>{const x=cur();return W.edit!=null?x.sets[W.edit]:x.sets.find(s=>!s.done)||null};
 const left=()=>W.ex.reduce((a,x)=>a+x.sets.filter(s=>!s.done).length,0);
 const all=()=>W.ex.reduce((a,x)=>a+x.sets.length,0);
-const mkEx=e=>{const g=suggest(e);return{id:e.id,aim:e.aim,lo:e.lo,hi:e.hi,rest:e.rest,ramp:e.ramp,q:g.q,last:lastOf(e),why:g.why,tip:null,sets:g.sets.map(s=>({w:s.w,r:s.r,sw:s.w,sr:s.r,done:false,rir:null,miss:false}))}};
+const mkEx=e=>{const g=suggest(e);return{id:e.id,aim:e.aim,lo:e.lo,hi:e.hi,rest:e.rest,ramp:e.ramp,q:g.q,last:lastOf(e),why:g.why,tip:null,sets:g.sets.map(s=>({w:s.w,r:s.r,q:s.q,sw:s.w,sr:s.r,sq:s.q,done:false}))}};
 const goal=x=>x.ramp?(x.q?`Stop at ${R(x.q)} RIR. Aim ${x.aim}, range ${x.lo} to ${x.hi}.`:`Go to failure. Aim ${x.aim}, range ${x.lo} to ${x.hi}.`):`Get the reps, about ${R(x.q)} RIR. Range ${x.lo} to ${x.hi}.`;
-const ww=Wheel($('ww'),v=>{const a=touchSet();if(!a)return;const x=cur();if(W.edit==null)x.sets.forEach(s=>{if(!s.done&&s.w===a.w&&s!==a)s.w=v});const was=a.w!==a.sw;a.w=v;gfx(W.cur,v);sets();if(was||v!==a.sw)why()},()=>keypad('w'));
-const wr=Wheel($('wr'),v=>{const a=touchSet();if(!a)return;a.r=v;sets()},()=>keypad('r'));
+const ww=Wheel($('ww'),v=>{const a=touchSet();if(!a)return;const x=cur();if(W.edit==null)x.sets.forEach(s=>{if(!s.done&&s.w===a.w&&s!==a)s.w=v});const was=a.w!==a.sw;a.w=v;gfx(W.cur,v);sets();max();if(was||v!==a.sw)why()},()=>keypad('w'));
+const wr=Wheel($('wr'),v=>{const a=touchSet();if(!a)return;a.r=v;sets();max()},()=>keypad('r'));
+const wq=Wheel($('wq'),v=>{const a=touchSet();if(!a)return;a.q=v;sets();max()},()=>rirSheet(),q=>q<0?'Miss':String(q));
 const touchSet=()=>{let a=act();if(!a){W.edit=cur().sets.length-1;a=act();dock()}return a};
 
 const begin=()=>{
   if(W&&W.si!==sel){toast(`${P[W.si].name} is still open`,'Go to it',()=>show());return}
   hap(12);
-  if(!W){W={si:sel,t0:Date.now(),cur:0,edit:null,rest:null,last:null,ex:P[sel].ex.map(mkEx)};
+  if(!W){W={si:sel,t0:Date.now(),cur:0,edit:null,rest:null,ex:P[sel].ex.map(mkEx)};
     navigator.wakeLock?.request('screen').then(l=>wl=l).catch(()=>{})}
   show()};
 const show=()=>{const b=$('car').children[W.si]?.firstElementChild,c=$('start');
@@ -642,30 +659,37 @@ const ring=()=>{const a=all();$('ring').style.strokeDashoffset=100-(a-left())/a*
 const segs=()=>{$('segs').innerHTML=W.ex.map((x,i)=>`<button data-i="${i}" aria-current="${i===W.cur}" aria-label="${LIB[x.id].name}">${x.sets.map(s=>`<i class="${s.done?'d':''}"></i>`).join('')}</button>`).join('')};
 const pick=(i,smooth=true)=>{W.cur=i;W.edit=null;const p=$('pgr');p.scrollTo({left:i*p.clientWidth,behavior:smooth&&!calm.matches?'smooth':'instant'});sync(smooth)};
 const sync=(smooth=true)=>{const x=cur(),L=LIB[x.id],a=act()||x.sets.at(-1);
-  if(wex!==x){wex=x;const v=[];for(let k=L.kit==='bar'?20:L.step;k<=L.max;k+=L.step)v.push(k);ww.load(v);if(!$('wr').children.length)wr.load(Array.from({length:30},(_,k)=>k+1))}
-  ww.set(a.w,smooth);wr.set(a.r,smooth);ww.mark(a.sw);wr.range(x.lo,x.hi);wr.mark(a.sr);gfx(W.cur,a.w);why();segs();sets();dock()};
-const why=()=>{const x=cur(),a=act(),off=W.edit==null&&a&&!a.done&&a.w!==a.sw&&!x.tip,t=x.tip||(off?{w:a.sw,r:a.sr,lab:'it',txt:`Suggested: ${kg(a.sw)} kg × ${a.sr}`,back:1}:null);$('why').innerHTML=`<span>${t?t.txt:x.why}</span>${t?`<button class="use">Use ${t.lab}</button>`:''}<button class="ib" aria-label="History for this lift">${ic('hist')}</button>`;
-  if(t)$('why').querySelector('.use').onclick=()=>{const a=act();if(a){const was=a.sr;x.sets.forEach(s=>{if(!s.done){s.w=t.back?s.sw:t.w;s.r=t.back?s.sr:Math.max(1,t.r+s.sr-was);if(!t.back){s.sw=s.w;s.sr=s.r}}})}x.tip=null;if(!t.back)x.why='Adjusted after your last set.';hap(10);sync()};
+  if(wex!==x){wex=x;const v=[];for(let k=L.kit==='bar'?20:L.step;k<=L.max;k+=L.step)v.push(k);ww.load(v);if(!$('wr').children.length){wr.load(Array.from({length:30},(_,k)=>k+1));wq.load(RIRS)}}
+  ww.set(a.w,smooth);wr.set(a.r,smooth);wq.set(a.q,smooth);ww.mark(a.sw);wr.range(x.lo,x.hi);wq.mark(a.sq);gfx(W.cur,a.w);max();why();segs();sets();dock()};
+// live one-rep max for the wheels as they stand, against the same set last week.
+// The reps dot is the plan at whatever weight and RIR are showing: one RIR more, one rep fewer.
+const max=()=>{const x=cur(),a=act()||x.sets.at(-1),k=x.sets.indexOf(a),l=x.last?.[k]||x.last?.at(-1),m=est(a),d=l&&Math.round((m-est(l))*10)/10;
+  wr.mark(need(e1(a.sw,a.sr,a.sq),a.w,Math.max(0,a.q),'match'));
+  $('mx').innerHTML=`<span class="big">${f1(m)}<small>1RM</small></span>${l?`<b class="dl ${d>=0?'y':''}">${d>0?'+':d<0?'−':'±'}${f1(Math.abs(d))}</b><span class="lw">Last week ${f1(est(l))}<br>${kg(l.w)} × ${l.r} ${At(l.q)}</span>`:'<span class="lw">No history yet</span>'}`};
+// after a set that went off plan, the sets still to come
+const replan=(x,k)=>{const o=[],s=x.sets[k];let w=s.w;x.sets.forEach((z,j)=>{if(!z.done){const t=reaim(x,x.q,x.last,j,s,k,w);w=t.w;o.push([z,t])}});return o};
+const why=()=>{const x=cur(),a=act(),k=x.sets.indexOf(a),pre=k>0&&x.sets[k-1],off=W.edit==null&&a&&a.w!==a.sw&&!x.tip,tip=W.edit==null&&a&&x.tip;
+  const t=tip?x.tip:off?{lab:'it',txt:`Suggested: ${kg(a.sw)} kg × ${a.sr}`}:null;
+  $('why').innerHTML=`<span>${t?t.txt:W.edit!=null?`Changing set ${W.edit+1}`:!a?'All sets done':pre&&a.sw<pre.sw?`Back off to ${kg(a.sw)} kg to stay in range.`:x.why}</span>${t?`<button class="use">Use ${t.lab}</button>`:''}<button class="ib" aria-label="History for this lift">${ic('hist')}</button>`;
+  if(t)$('why').querySelector('.use').onclick=()=>{if(tip){replan(x,x.tip.k).forEach(([z,n])=>{z.w=z.sw=n.w;z.r=z.sr=n.r});x.why='Adjusted after your last set.'}else x.sets.forEach(z=>{if(!z.done){z.w=z.sw;z.r=z.sr}});x.tip=null;hap(10);sync()};
   $('why').querySelector('.ib').onclick=()=>histSheet(x.id)};
-const sets=()=>{const x=cur(),a=act();$('sets').innerHTML=x.sets.map((s,i)=>`<button data-i="${i}" class="${s.done?'d ':''}${s===a?'cur':''}" aria-label="Set ${i+1}, ${kg(s.w)} kilos for ${s.r} reps${s.done?', logged':''}"><b>${kg(s.w)}</b><span>× ${s.r}${s.done?s.miss?' miss':` @${R(s.rir)}`:''}</span></button>`).join('')+`<button class="add" aria-label="Add a set">${ic('plus')}</button>`};
+const sets=()=>{const x=cur(),a=act();$('sets').innerHTML=x.sets.map((s,i)=>`<button data-i="${i}" class="${s.done?'d ':''}${s===a?'cur':''}" aria-label="Set ${i+1}, ${kg(s.w)} kilos for ${s.r} reps${s.done?', logged':''}"><b>${kg(s.w)}</b><span>× ${s.r}${s.done?' '+At(s.q):''}</span></button>`).join('')+`<button class="add" aria-label="Add a set">${ic('plus')}</button>`};
 $('sets').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=cur();
-  if(b.classList.contains('add')){const l=x.sets.at(-1);x.sets.push({...l,done:false,rir:null,miss:false});hap(8);sync();ring();return}
+  if(b.classList.contains('add')){const l=x.sets.at(-1);x.sets.push({...l,w:l.sw,r:l.sr,q:l.sq,done:false});hap(8);sync();ring();return}
   const i=+b.dataset.i;if(x.sets[i].done){W.edit=W.edit===i?null:i;hap(5);sync()}};
 $('segs').onclick=e=>{const b=e.target.closest('button');if(b){hap(5);pick(+b.dataset.i)}};
 {let t;$('pgr').addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!W||$('work').hidden)return;const p=$('pgr'),i=Math.round(p.scrollLeft/p.clientWidth);if(i!==W.cur&&W.ex[i]&&Math.abs(p.scrollLeft-i*p.clientWidth)<4){W.cur=i;W.edit=null;hap(5);sync()}},70)},{passive:true})}
 {let x0,y0;const s=$('slab');s.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY},true);
  const end=e=>{const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>56&&Math.abs(dx)>2*Math.abs(dy)){const i=W.cur+(dx<0?1:-1);if(W.ex[i]){hap(5);pick(i)}}};s.addEventListener('pointerup',end,true)}
 
-const STOP=['Miss','0','.5','1','1.5','2','2.5','3+'];
+const RIRS=[-1,0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5];
 const dock=()=>{const x=cur(),a=act(),d=$('dock');
-  const dial=(z,q)=>{const k=z.miss?0:(z.rir??q)*2+1;return `<div class="ra"><b>RIR</b><div class="rr" id="rr" role="slider" tabindex="0" aria-label="Reps in reserve" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${k}" aria-valuetext="${k?STOP[k]:'Missed a rep'}"><i style="transform:translateX(${k*100}%)"></i>${STOP.map((t,j)=>`<span class="${j===k?'on':''} ${j===q*2+1?'tg':''}">${t}</span>`).join('')}</div></div>`};
-  if(W.edit!=null){d.innerHTML=`${dial(a,x.q)}<div class="two"><button class="go alt" data-a="unlog">Unlog</button><button class="go" data-a="save">Save set ${W.edit+1}</button></div>`;return}
-  if(!left()){d.innerHTML=`<div class="ra"><span>All ${all()} sets logged</span></div><button class="go" data-a="fin">Finish workout</button>`;return}
-  if(W.rest){const l=W.last,s=W.ex[l[0]].sets[l[1]],n=nextUp();
-    const ly=c=>`<div class="ly ${c}"${c?' id="fill" aria-hidden="true"':''}><span class="big rt"></span></div>`;
-    d.innerHTML=`${dial(s,W.ex[l[0]].q)}<div class="rest">${ly('')}${ly('fill')}<div class="bt"><button data-a="m" aria-label="15 seconds less">−15</button><button data-a="p" aria-label="15 seconds more">+15</button><button data-a="skip">Skip</button></div></div>`;drain();beat();return}
-  if(!a){const n=W.ex.findIndex(q=>q.sets.some(s=>!s.done));d.innerHTML=`<div class="ra"><span>${LIB[x.id].name} is done</span></div><button class="go" data-a="next" data-n="${n}">Go to ${LIB[W.ex[n].id].name.split(' ').slice(-2).join(' ').toLowerCase()}</button>`;return}
-  const L=LIB[x.id];d.innerHTML=`<div class="ra num"><span class="mut">Last week</span><span>${x.last?`${kg(x.last.w)} kg × ${x.last.r.join(', ')} @${R(x.last.q)}`:'No history yet'}</span></div><button class="go" data-a="log">Log set ${x.sets.indexOf(a)+1} of ${x.sets.length}</button>`};
+  if(W.edit!=null){d.innerHTML=`<div class="two"><button class="go alt" data-a="unlog">Unlog</button><button class="go" data-a="save">Save set ${W.edit+1}</button></div>`;return}
+  if(!left()){d.innerHTML=`<button class="go" data-a="fin">Finish workout</button>`;return}
+  if(W.rest){const ly=c=>`<div class="ly ${c}"${c?' id="fill" aria-hidden="true"':''}><span class="big rt"></span></div>`;
+    d.innerHTML=`<div class="rest">${ly('')}${ly('fill')}<div class="bt"><button data-a="m" aria-label="15 seconds less">−15</button><button data-a="p" aria-label="15 seconds more">+15</button><button data-a="skip">Skip</button></div></div>`;drain();beat();return}
+  if(!a){const n=W.ex.findIndex(q=>q.sets.some(s=>!s.done));d.innerHTML=`<button class="go" data-a="next" data-n="${n}">Go to ${LIB[W.ex[n].id].name.split(' ').slice(-2).join(' ').toLowerCase()}</button>`;return}
+  d.innerHTML=`<button class="go" data-a="log">Log set ${x.sets.indexOf(a)+1} of ${x.sets.length}</button>`};
 const nextUp=()=>{const n=order().find(i=>W.ex[i].sets.some(s=>!s.done));return n};
 const order=()=>W.ex.map((_,k)=>(W.cur+k)%W.ex.length);
 const drain=()=>{const f=$('fill');if(!f||!W.rest)return;f.getAnimations().forEach(a=>a.cancel());const l=W.rest.end-Date.now(),p=clamp(100-l/W.rest.len*100,0,100);f.animate([{clipPath:`inset(0 ${p}% 0 0)`},{clipPath:'inset(0 100% 0 0)'}],{duration:Math.max(1,l),fill:'forwards'})};
@@ -676,7 +700,10 @@ const beat=()=>{if(!W)return;$('wel').textContent=mmss((Date.now()-W.t0)/1000);
   const m=$('mini');if(!$('minib').hidden){const s=P[W.si];m.style.setProperty('--c',`var(--${s.c})`);const h=`${ic('up')}<span>${LIB[cur().id].name}</span><span class="big num">${W.rest?mmss((W.rest.end-Date.now())/1000):mmss((Date.now()-W.t0)/1000)}</span>`;if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}}};
 
 const log=()=>{const x=cur(),i=x.sets.findIndex(s=>!s.done),s=x.sets[i];if(!s)return;
-  s.done=true;s.rir=x.q;s.miss=false;W.last=[W.cur,i];x.tip=null;hap(18);
+  s.done=true;x.tip=null;hap(18);
+  // ramped lifts re-aim when effort was off; fixed lifts only when reps fell out of the range
+  const off=(est(s)/e1(s.sw,s.sr,s.sq)-1)*30,j=x.sets.findIndex(z=>!z.done);
+  if(j>0&&Math.abs(off)>=.75&&(x.ramp||s.r<x.lo)){const[z,t]=replan(x,i)[0];if(t.w!==z.w||t.r!==z.r)x.tip={k:i,lab:`${kg(t.w)} × ${t.r}`,txt:off<0?'Harder than planned.':'Easier than planned.'}}
   fly(s,i);
   const n=nextUp();W.rest=n==null?null:{end:Date.now()+x.rest*1000,len:x.rest*1000};
   ring();
@@ -685,17 +712,6 @@ const log=()=>{const x=cur(),i=x.sets.findIndex(s=>!s.done),s=x.sets[i];if(!s)re
 const fly=(s,i)=>{if(calm.matches)return;const A=app.getBoundingClientRect(),f=$('slab').querySelector('.whl').getBoundingClientRect(),c=$('sets').children[i];if(!c)return;const t=c.getBoundingClientRect(),el=document.createElement('div');el.className='fly';el.textContent=`${kg(s.w)} × ${s.r}`;app.append(el);
   const w=el.offsetWidth,h=el.offsetHeight,p=(r,k)=>`translate(${r.left-A.left+r.width/2-w/2}px,${r.top-A.top+r.height/2-h/2}px) scale(${k})`;
   el.animate([{transform:p(f,1),opacity:.9},{transform:p(t,.32),opacity:0}],{duration:360,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>el.remove()};
-const rate=k=>{const [ei,si]=W.edit!=null?[W.cur,W.edit]:W.last,x=W.ex[ei],s=x.sets[si];s.miss=k===0;s.rir=k?(k-1)/2:0;hap(8);
-  // today's strength, from the set just done, re-aims the next one
-  if(W.edit==null){const j=x.sets.findIndex(z=>!z.done);x.tip=null;
-    if(j>0&&(x.ramp||s.r<x.lo)){const n=x.sets[j],have=s.r+s.rir-(s.miss?.5:0)+(n.sr-s.sr),t=choose(e1(s.w,have),x.q,x),gap=have-x.q-n.r;
-      if(t&&Math.abs(gap)>=.75&&(t.w!==n.w||t.r!==n.r))x.tip={w:t.w,r:t.r,lab:`${kg(t.w)} × ${t.r}`,txt:gap<0?'Harder than planned.':'Easier than planned.'}}
-    if(ei===W.cur)why()}
-  sets();const d=$('rr');if(d){d.querySelector('i').style.transform=`translateX(${k*100}%)`;d.querySelectorAll('span').forEach((z,q)=>z.classList.toggle('on',q===k));d.setAttribute('aria-valuenow',k);d.setAttribute('aria-valuetext',k?STOP[k]:'Missed a rep')}};
-{let on=false,k0;const d=$('dock'),at=e=>{const b=$('rr').getBoundingClientRect(),k=clamp(Math.floor((e.clientX-b.left)/b.width*8),0,7);if(k!==k0){k0=k;rate(k)}};
- d.addEventListener('pointerdown',e=>{const t=e.target.closest('#rr');if(!t)return;on=true;k0=+t.getAttribute('aria-valuenow');t.setPointerCapture(e.pointerId);at(e)});
- d.addEventListener('pointermove',e=>{if(on&&$('rr'))at(e)});for(const n of['pointerup','pointercancel'])d.addEventListener(n,()=>on=false);
- d.addEventListener('keydown',e=>{const v={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(v&&e.target.id==='rr'){e.preventDefault();rate(clamp(+$('rr').getAttribute('aria-valuenow')+v,0,7))}})}
 $('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a;
   if(a==='log')log();
@@ -703,7 +719,7 @@ $('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(a==='p'||a==='m'){W.rest.end+=a==='p'?15000:-15000;W.rest.len=Math.max(W.rest.len,W.rest.end-Date.now());hap(5);drain();beat()}
   if(a==='next')pick(+b.dataset.n);
   if(a==='save'){W.edit=null;hap(12);sync()}
-  if(a==='unlog'){const s=cur().sets[W.edit];s.done=false;s.rir=null;s.miss=false;W.edit=null;W.rest=null;hap(12);sync();ring()}
+  if(a==='unlog'){const s=cur().sets[W.edit];s.done=false;W.edit=null;W.rest=null;hap(12);sync();ring()}
   if(a==='fin')finish()};
 
 /* equipment drawings */
@@ -725,6 +741,9 @@ const keypad=k=>{let v='';const a=touchSet();if(!a)return;const L=LIB[cur().id],
   $('sbody').querySelector('.key').onclick=e=>{const n=e.target.closest('button')?.dataset.k;if(!n)return;hap(5);if(n==='x')v=v.slice(0,-1);else if(n==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else if(v.replace('.','').length<(isW?5:2))v=v==='0'?n:v+n;draw()};
   $('kok').onclick=()=>{const n=parseFloat(v);if(n>0){const x=cur();if(isW){const q=Math.min(n,500);if(W.edit==null)x.sets.forEach(s=>{if(!s.done&&s.w===a.w&&s!==a)s.w=q});a.w=q}else a.r=clamp(Math.round(n),1,99);sync()}hap(10);hideSheet()}};
 
+const rirSheet=()=>{const a=touchSet();if(!a)return;sheet('Reps in reserve','How many more you could have done. Miss means you failed a rep.',`<div class="half" style="--n:4;--c:var(--${P[W.si].c});padding-top:12px">${RIRS.map(q=>`<button data-q="${q}" aria-pressed="${q===a.q}">${q<0?'Miss':q}</button>`).join('')}</div>`);
+  $('sbody').onclick=e=>{const b=e.target.closest('[data-q]');if(b){a.q=+b.dataset.q;hap(10);hideSheet();sync()}}};
+
 /* overview, options, swap */
 $('who').onclick=()=>{const d=all()-left();sheet(P[W.si].name,`${d} of ${all()} sets logged`,`<div style="--c:var(--${P[W.si].c})">${W.ex.map((x,i)=>`<button class="row" data-i="${i}"><b>${LIB[x.id].name}</b><span class="num ${x.sets.every(s=>s.done)?'':'mut'}">${x.sets.every(s=>s.done)?`<span class="up">${ic('check')}</span>`:''}${x.sets.filter(s=>s.done).length} of ${x.sets.length}</span></button>`).join('')}</div><button class="go inv" id="endw" style="margin-top:14px">${d?'Finish here':'Discard workout'}</button>`);
   $('sbody').onclick=e=>{const b=e.target.closest('[data-i]');if(b){hideSheet();pick(+b.dataset.i)}};
@@ -734,23 +753,23 @@ $('wmore').onclick=()=>{const x=cur();sheet(LIB[x.id].name,'',[['swap','Swap for
     if(a==='hist')return histSheet(x.id);
     if(a==='swap')return swapSheet();
     hideSheet();const at=W.cur;
-    if(a==='later'){if(at===W.ex.length-1){toast('It is already last');return}W.ex.push(...W.ex.splice(at,1));W.last=null;W.rest=null;wex=null;pages();pick(at,false);toast(`${LIB[x.id].name} moved to the end`)}
-    if(a==='rm'){if(W.ex.length===1){toast('A workout needs one exercise');return}const old=[...W.ex];W.ex.splice(at,1);W.last=null;W.rest=null;wex=null;pages();pick(Math.min(at,W.ex.length-1),false);ring();toast('Removed from today','Undo',()=>{W.ex=old;wex=null;pages();pick(at,false);ring()})}}};
+    if(a==='later'){if(at===W.ex.length-1){toast('It is already last');return}W.ex.push(...W.ex.splice(at,1));W.rest=null;wex=null;pages();pick(at,false);toast(`${LIB[x.id].name} moved to the end`)}
+    if(a==='rm'){if(W.ex.length===1){toast('A workout needs one exercise');return}const old=[...W.ex];W.ex.splice(at,1);W.rest=null;wex=null;pages();pick(Math.min(at,W.ex.length-1),false);ring();toast('Removed from today','Undo',()=>{W.ex=old;wex=null;pages();pick(at,false);ring()})}}};
 const main=id=>Object.entries(LIB[id].mus).sort((a,b)=>b[1]-a[1])[0][0];
 const swapSheet=()=>{const x=cur(),m=main(x.id),o=Object.values(LIB).filter(l=>l.id!==x.id&&main(l.id)===m&&!W.ex.some(q=>q.id===l.id));
-  sheet(`Swap ${LIB[x.id].name.toLowerCase()}`,`Same main muscle: ${(FULL[m]||m).toLowerCase()}. Your plan stays as it is.`,o.map(l=>{const q=lastOf(mk(l.id,1));return `<button class="row" data-id="${l.id}"><b>${l.name}</b><span class="mut num">${q?`last ${kg(q.w)} kg × ${q.r[0]}`:'new to you'}</span></button>`}).join(''));
-  $('sbody').onclick=e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;const keep=x.sets.filter(s=>s.done);const n=mkEx(mk(id,Math.max(1,x.sets.length-keep.length)));if(keep.length){W.ex.splice(W.cur,1,{...x,sets:keep},n);W.cur++}else W.ex[W.cur]=n;W.last=null;W.rest=null;wex=null;hideSheet();pages();pick(W.cur,false);ring();hap(12)}};
-const histSheet=id=>{const L=LIB[id],hs=slots(id).filter(x=>x.e.last),two=hs.length>1;sheet(L.name,hs.length?'Estimated one-rep max, reps in reserve included':'You have not done this one yet.',hs.length?`<div class="cht" id="hc" style="margin-top:0"></div>${hs.map(({s,e})=>`${two?`<h3 style="padding-top:14px">${s.name}, aiming for ${e.aim}</h3>`:''}<div style="padding-top:${two?0:8}px">${hist(e).map((h,i)=>`<div class="row"><span class="mut">${i?`${i+1} weeks ago`:'Last week'}</span><span class="num"><b>${kg(h.w)} kg</b>&nbsp;× ${h.r.join(', ')}<span class="at">@${R(h.q)}</span></span></div>`).join('')}</div>`).join('')}`:'');$('sbody').onclick=null;
+  sheet(`Swap ${LIB[x.id].name.toLowerCase()}`,`Same main muscle: ${(FULL[m]||m).toLowerCase()}. Your plan stays as it is.`,o.map(l=>{const q=lastOf(mk(l.id,1));return `<button class="row" data-id="${l.id}"><b>${l.name}</b><span class="mut num">${q?`last ${kg(q[0].w)} kg × ${q[0].r}`:'new to you'}</span></button>`}).join(''));
+  $('sbody').onclick=e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;const keep=x.sets.filter(s=>s.done);const n=mkEx(mk(id,Math.max(1,x.sets.length-keep.length)));if(keep.length){W.ex.splice(W.cur,1,{...x,sets:keep},n);W.cur++}else W.ex[W.cur]=n;W.rest=null;wex=null;hideSheet();pages();pick(W.cur,false);ring();hap(12)}};
+const histSheet=id=>{const L=LIB[id],hs=slots(id).filter(x=>x.e.last),two=hs.length>1;sheet(L.name,hs.length?'Estimated 1RM, counting reps in reserve':'You have not done this one yet.',hs.length?`<div class="cht" id="hc" style="margin-top:0"></div>${hs.map(({s,e})=>`${two?`<h3 style="padding-top:14px">${s.name}, aiming for ${e.aim}</h3>`:''}<div style="padding-top:${two?0:8}px">${hist(e).map((h,i)=>`<div class="hs num"><p><b>${i?`${i+1} weeks ago`:'Last week'}</b>${i?'':'<span class="mut">1RM on the last line</span>'}</p><div style="--n:${Math.max(4,h.length)}">${h.map(z=>`<span><b>${kg(z.w)}</b>×${z.r} ${At(z.q)}<br>${f1(est(z))}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}`:'');$('sbody').onclick=null;
   if(hs.length)chart($('hc'),(LIFTS.find(l=>l.id===id)?.pts||series(id)).slice(-12),hs[0].s.c)};
 
 /* finish */
 const endW=()=>{W=null;clearInterval(tick);wl?.release?.().catch(()=>{});wl=null};
 const finish=()=>{const s=P[W.si],si=W.si,dn=W.ex.flatMap(x=>x.sets.filter(z=>z.done).map(z=>({...z,id:x.id})));
   const load=(id,w,r)=>w*r*(LIB[id].kit==='db'?2:1),v=dn.reduce((a,z)=>a+load(z.id,z.w,z.r),0);
-  const old=id=>Math.max(0,...slots(id).flatMap(x=>hist(x.e)).map(best)),tops=id=>dn.filter(z=>z.id===id).reduce((a,z)=>e1(z.w,z.r,z.rir)>e1(a.w,a.r,a.rir)?z:a);
+  const old=id=>Math.max(0,...slots(id).flatMap(x=>hist(x.e)).map(best)),tops=id=>dn.filter(z=>z.id===id).reduce((a,z)=>est(z)>est(a)?z:a);
   const m=Math.max(1,Math.round((Date.now()-W.t0)/60000));
   drop(minW);
-  vt(()=>{$('work').hidden=true;const f=$('fin');f.hidden=false;f.style.cssText=`--c:var(--${s.c});--hole:var(--c)`;f.innerHTML=`<div class="in" style="display:contents">${plate(s,s.name.toUpperCase(),dn.length+' SETS','spin')}<h1 style="--i:2">${s.name} is ${left()?'saved':'done'}</h1><div class="st num" style="--i:4"><span><b>${m}</b>${m===1?'minute':'minutes'}</span><span><b>${dn.length}</b>${dn.length===1?'set':'sets'}</span><span><b>${Math.round(v).toLocaleString('en-GB')}</b>kg lifted</span></div><div style="--i:6;padding-bottom:18px">${[...new Set(dn.map(z=>z.id))].map(id=>{const t=tops(id),o=old(id);return `<div class="row"><b>${LIB[id].name}</b><span class="num">${o&&e1(t.w,t.r,t.rir)>o*1.001?'<span class="bst">Best yet</span>':''}${kg(t.w)} × ${t.r}<span class="at">${t.miss?'miss':'@'+R(t.rir)}</span></span></div>`}).join('')}</div><button class="go" id="fok" style="--i:8">Back to Today</button></div>`;
+  vt(()=>{$('work').hidden=true;const f=$('fin');f.hidden=false;f.style.cssText=`--c:var(--${s.c});--hole:var(--c)`;f.innerHTML=`<div class="in" style="display:contents">${plate(s,s.name.toUpperCase(),dn.length+' SETS','spin')}<h1 style="--i:2">${s.name} is ${left()?'saved':'done'}</h1><div class="st num" style="--i:4"><span><b>${m}</b>${m===1?'minute':'minutes'}</span><span><b>${dn.length}</b>${dn.length===1?'set':'sets'}</span><span><b>${Math.round(v).toLocaleString('en-GB')}</b>kg lifted</span></div><div style="--i:6;padding-bottom:18px">${[...new Set(dn.map(z=>z.id))].map(id=>{const t=tops(id),o=old(id);return `<div class="row"><b class="tw">${LIB[id].name}<span class="num">${kg(t.w)} × ${t.r} ${At(t.q)}, 1RM ${f1(est(t))}</span></b>${o&&est(t)>o*1.001?'<span class="num"><span class="bst">Best yet</span></span>':''}</div>`}).join('')}</div><button class="go" id="fok" style="--i:8">Back to Today</button></div>`;
     f.querySelector('.pl').style.viewTransitionName='plate';$('prg').querySelector('.dot').style.viewTransitionName='';$('fok').onclick=()=>{drop(closeFin);closeFin()}});
   hap([30,60,30,60,90]);push(closeFin);
   function closeFin(){endW();if(si===doneN)doneN++;
@@ -766,7 +785,7 @@ const plan=()=>{
   $('blk').innerHTML=`<div class="sel" style="transform:translateY(calc(var(--rh)*${NOW}))"></div><span></span>${P.map((s,i)=>`<button class="hdr" data-s="${i}" aria-label="Edit ${s.name}">${s.name.replace(' ','<br>')}</button>`).join('')}${WK.map((n,w)=>`<div class="wk"><b>${n}</b><span>${RAMP[w]?R(RAMP[w])+' RIR':'Failure'}</span></div>${P.map((s,i)=>{const st=w<NOW||(w===NOW&&i<doneN)?'':'todo';return `<button class="cell" data-w="${w}" data-s="${i}" aria-label="${n}, ${s.name}${st?'':', done'}"><span class="dot ${st} ${w===NOW&&i===doneN?'now':''}" style="--c:var(--${s.c});width:${Math.round(40-RAMP[w]*7)}px"></span></button>`}).join('')}`).join('')}`;
   $('sesl').innerHTML=P.map((s,i)=>`<button class="ses" data-s="${i}"><span class="dot" style="--c:var(--${s.c})"></span><span><b>${s.name}</b><span>${s.ex.map(e=>LIB[e.id].name).join(', ')}</span></span>${ic('right','color:var(--mut)')}</button>`).join('');
   const v=vol();$('eqh').textContent='Sets per muscle, each week';$('eqs').textContent=verdict(v);eq($('eq1'),v)};
-const inWeek=(e,w)=>{if(w<NOW){const h=hist(e)[NOW-1-w];return h&&{w:h.w,r:h.r[0],q:h.q}}return project(e,w-NOW+1).at(-1)};
+const inWeek=(e,w)=>{if(w<NOW){const h=hist(e)[NOW-1-w];return h&&h[0]}return project(e,w-NOW+1).at(-1)};
 $('blk').onclick=e=>{const b=e.target.closest('button');if(!b)return;hap(6);const i=+b.dataset.s;if(b.dataset.w==null)return openEdit(i);
   const w=+b.dataset.w,s=P[i],past=w<NOW||(w===NOW&&i<doneN);
   sheet(`${s.name}, week ${w+1}`,past?'Done. First set of each lift.':w===NOW?'First set of each lift.':'First set of each lift, if you hit every target until then.',s.ex.map(x=>{const t=inWeek(x,w);return `<div class="row"><b>${LIB[x.id].name}</b><span class="num">${t?`${kg(t.w)} kg × ${t.r}<span class="at">@${R(t.q)}</span>`:'<span class="mut">First time</span>'}</span></div>`}).join('')+`<button class="go inv" id="ped" style="margin-top:14px">Edit ${s.name}</button>`);$('sbody').onclick=null;$('ped').onclick=()=>{hideSheet();openEdit(i)}};
@@ -844,9 +863,9 @@ $('lifts').onclick=e=>{const b=e.target.closest('button');if(b){lf=+b.dataset.i;
 $('rng').onclick=e=>{const b=e.target.closest('button');if(b){rn=+b.dataset.n;$('rng').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));hap(6);prog()}};
 
 /* ---------- boot ---------- */
-let rz;const onsize=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{turn();if(tab==='home')roll(sel,false);if(W&&!$('work').hidden){ww.fix();wr.fix();$('pgr').scrollLeft=W.cur*$('pgr').clientWidth}},80)});onsize.observe(app);
-const boot=d=>{if(d?.v===2&&d.P){P=d.P;doneN=d.doneN;sel=d.sel}home();setTab('home');requestAnimationFrame(()=>roll(sel,false))};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,P,doneN,sel}));
+let rz;const onsize=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{turn();if(tab==='home')roll(sel,false);if(W&&!$('work').hidden){ww.fix();wr.fix();wq.fix();$('pgr').scrollLeft=W.cur*$('pgr').clientWidth}},80)});onsize.observe(app);
+const boot=d=>{if(d?.v===3&&d.P){P=d.P;doneN=d.doneN;sel=d.sel}home();setTab('home');requestAnimationFrame(()=>roll(sel,false))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:3,P,doneN,sel}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
